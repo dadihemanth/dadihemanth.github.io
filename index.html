@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemanth Dadi — AI Security Platform Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --void: #080C14;
+    --surface: #0F1623;
+    --surface-2: #162030;
+    --border: #1E2D42;
+    --border-2: #253547;
+    --amber: #F59E0B;
+    --amber-dim: #B45309;
+    --amber-glow: rgba(245,158,11,0.12);
+    --blue: #3B82F6;
+    --green: #10B981;
+    --red: #EF4444;
+    --text: #E2E8F0;
+    --text-2: #94A3B8;
+    --text-3: #475569;
+    --mono: #7DD3FC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 60px;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--text-2); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 80px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .log-stream {
+    position: absolute; inset: 0;
+    overflow: hidden; pointer-events: none;
+    opacity: 1;
+  }
+  .log-col {
+    position: absolute; top: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.9;
+    color: var(--amber);
+    opacity: 0.055;
+    white-space: nowrap;
+    animation: scrollLog linear infinite;
+  }
+  .log-col:nth-child(1) { left: 2%;   animation-duration: 28s; animation-delay: 0s;    opacity: 0.045; }
+  .log-col:nth-child(2) { left: 20%;  animation-duration: 35s; animation-delay: -10s;  opacity: 0.035; }
+  .log-col:nth-child(3) { left: 38%;  animation-duration: 42s; animation-delay: -5s;   opacity: 0.03;  }
+  .log-col:nth-child(4) { left: 56%;  animation-duration: 31s; animation-delay: -18s;  opacity: 0.04;  }
+  .log-col:nth-child(5) { left: 74%;  animation-duration: 38s; animation-delay: -8s;   opacity: 0.03;  }
+  .log-col:nth-child(6) { left: 88%;  animation-duration: 25s; animation-delay: -14s;  opacity: 0.045; }
+
+  @keyframes scrollLog {
+    from { transform: translateY(-50%); }
+    to   { transform: translateY(0%);   }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 400;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--amber);
+  }
+
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 7vw, 84px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .hero-name span { color: var(--amber); }
+
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--text-2);
+    margin-bottom: 32px;
+    line-height: 1.4;
+  }
+
+  .hero-description {
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 580px;
+    margin-bottom: 44px;
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-bottom: 44px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .stat-value {
+    font-size: 28px; font-weight: 700;
+    color: var(--text); line-height: 1;
+  }
+  .stat-value span { color: var(--amber); }
+  .stat-label {
+    font-size: 11px; font-weight: 500;
+    color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: #000;
+  }
+  .btn-primary:hover { background: #FBB024; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-2);
+    border: 1px solid var(--border-2);
+  }
+  .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; }
+  section:nth-child(even) { background: var(--surface); }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    color: var(--amber);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 48px;
+    line-height: 1.15;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+
+  .project-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    color: var(--amber);
+    background: var(--amber-glow);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 4px;
+    padding: 3px 8px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .project-subtitle {
+    font-size: 13px; color: var(--text-2);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .project-desc {
+    font-size: 14px; color: var(--text-2);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .project-metrics {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    padding: 16px;
+    background: var(--void);
+    border-radius: 8px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+  .metric { font-family: 'JetBrains Mono', monospace; }
+  .metric-value {
+    font-size: 18px; font-weight: 500;
+    line-height: 1;
+  }
+  .metric-value.green { color: var(--green); }
+  .metric-value.amber { color: var(--amber); }
+  .metric-value.blue  { color: var(--blue);  }
+  .metric-label {
+    font-size: 10px; color: var(--text-3);
+    text-transform: uppercase; letter-spacing: 0.07em;
+    margin-top: 4px;
+  }
+
+  .project-stack {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .stack-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--amber);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 10px; }
+
+  /* ── EXPERIENCE ── */
+  .experience-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-child { padding-top: 0; }
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .exp-period { color: var(--text-3); margin-bottom: 6px; }
+  .exp-company { color: var(--amber); font-weight: 500; margin-bottom: 4px; }
+  .exp-location { color: var(--text-3); font-size: 11px; }
+
+  .exp-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .exp-bullets li {
+    font-size: 14px; color: var(--text-2);
+    line-height: 1.65;
+    padding-left: 16px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--amber);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .skill-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .skill-group-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--amber);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-tags {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .skill-tag {
+    font-size: 12px; color: var(--text-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 10px;
+    transition: all 0.15s;
+  }
+  .skill-tag:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* ── CERTS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .cert-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--border-2); }
+  .cert-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .cert-issuer {
+    font-size: 12px; color: var(--text-3);
+  }
+  .cert-badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+  .cert-badge.active   { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.25); }
+  .cert-badge.progress { background: rgba(245,158,11,0.12);  color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--surface);
+    text-align: center;
+    padding: 96px 48px;
+  }
+  .contact-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+  .contact-sub {
+    font-size: 15px; color: var(--text-2);
+    margin-bottom: 40px;
+    max-width: 480px;
+    margin-left: auto; margin-right: auto;
+  }
+  .contact-links {
+    display: flex; gap: 16px;
+    justify-content: center; flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--void);
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--text-3);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    nav .nav-links { display: none; }
+    .hero { padding: 80px 24px 60px; }
+    section { padding: 64px 24px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .hero-stats { gap: 24px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .log-col { animation: none; }
+  }
+
+  /* ── PHOTO ── */
+  .hero-photo {
+    width: 100px;
+    height: 108px;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center top;
+    border: 2px solid var(--border-2);
+    filter: brightness(0.95) contrast(1.05);
+    margin-bottom: 24px;
+    display: block;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">hd // agentic-sec</span>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Scrolling log stream background -->
+  <div class="log-stream" aria-hidden="true">
+    <div class="log-col">
+[GENESIS] Session initialized — target: unpatched surface
+[VALIDATED] Finding elevated to CONFIRMED — 0 false positives
+[OCL] Org context loaded — 847 assets, 3 threat actors
+[A2A] SOC → CTI handoff — chain-of-custody verified
+[GENESIS] OWASP category coverage: 16/16 — 100%
+[IIP] Assumption flagged — evidence required before escalation
+[REDPROBE] Session time: -35% — adaptive tuning applied
+[CONFIRMED] Critical finding — CVSS 9.1 — zero CVE match
+[CYBERPOD] Skill registry loaded — 510 playbooks available
+[GENESIS] Proof-gate passed — finding promoted to evidence stack
+[FASTAPI] /scan/initiate — 200 OK — session_id: gen-v20
+[ARQ] Task dispatched — domain: binary-analysis — priority: HIGH
+[OCL] Incident history updated — 12 new IOCs appended
+[VALIDATED] Patched findings: 38 confirmed, 0 false positives
+[A2A] Cross-domain flow — DFIR ← CTI ← SOC — no manual handoff
+[GENESIS] Potential novel findings: 50 — not matched to CVE records
+[CYBERPOD] Agent created — domain: cloud-security — status: active
+[IIP] Evidence separation enforced — inference clearly marked
+[GENESIS] Recall on unpatched: 100% — nothing missed
+[FASTAPI] /findings/export — consolidated: 32 / raw: 1787
+[CYBERPOD] Cross-team skill shared — GRC → SOC — latency: 0.3s
+[OCL] Regulatory obligations loaded — 4 frameworks active
+[ARQ] Worker pool autoscaled — queue depth: 847 tasks
+    </div>
+    <div class="log-col">
+[GENESIS] Semantic Kernel agent initialized — role: Executive
+[CONFIRMED] Supply chain vulnerability — SBOM mismatch detected
+[CYBERPOD] Hook triggered — IDPS alert → auto-triage initiated
+[OCL] Asset fingerprint updated — 3 new cloud resources
+[GENESIS] pgvector search — 128d embedding — k=15 neighbors
+[FASTAPI] /agents/orchestrate — multi-agent session started
+[IIP] Confidence score: 0.94 — elevated to confirmed stack
+[REDPROBE] Prompt optimization cycle — session 4 of 4 tracks
+[A2A] AgentGroupChat — Specialist → Assurance — validated
+[GENESIS] CodeQL scan complete — 7 taint paths identified
+[CYBERPOD] Team: offensive-security — agents: 41 available
+[VALIDATED] Unpatched findings: 45 — recall: 91.1% unique
+[FASTAPI] Health check — 12 distributed services — all OK
+[OCL] Threat baseline updated — 2 new TTPs observed
+[GENESIS] AFL++ fuzzing — 847 corpus entries — 3 crashes
+[CYBERPOD] Investigation flow composed — 4 teams, 0 manual steps
+[A2A] Cross-team agent invoked — skill: threat-intel-pivot
+[OCL] Incident IDs appended — chain of custody maintained
+[GENESIS] Model routing — task complexity: HIGH → Opus selected
+[CONFIRMED] Zero-day candidate — no CVE match — escalated
+[CYBERPOD] Skill validator passed — playbook version: 2.1
+[GENESIS] Prometheus metric — agent_latency_p99: 1.2s
+    </div>
+    <div class="log-col">
+[OCL] Session context: Deloitte enterprise — 5000+ users
+[GENESIS] Joern analysis — cross-procedure taint: confirmed
+[CYBERPOD] Hook: SIEM alert → auto-invoke CTI agent — 0.8s
+[VALIDATED] 16/16 OWASP LLM categories — v20.0.0 scan
+[A2A] Handoff protocol — evidence bundle transferred — verified
+[FASTAPI] Background task queued — ARQ job: dep-scan-447
+[IIP] Assumption log: 14 entries — 14 resolved — 0 open
+[GENESIS] EPSS score lookup — 3 findings above 0.7 threshold
+[CYBERPOD] New domain agent registered — vendor-risk — v1.0
+[OCL] Regulatory: GDPR, PCI-DSS, SOC2 — obligations mapped
+[GENESIS] pgvector — cross-session recall — technique reused
+[REDPROBE] Attack success rate +40% — adaptive execution
+[A2A] SOC triage complete — CTI enriched — DFIR notified
+[FASTAPI] SSE stream — live findings — client: dashboard-01
+[GENESIS] Agent: Assurance — critique complete — evidence gated
+[CYBERPOD] Flow: pentest → GRC — compliance gap identified
+[VALIDATED] Patched surface: 89.5% unique findings — clean
+[OCL] Asset inventory delta — 3 new k8s pods — fingerprinted
+[GENESIS] SBOM generation — 847 dependencies — 12 flagged
+[A2A] Multi-team flow — 6 domains — 0 manual escalations
+    </div>
+    <div class="log-col">
+[GENESIS] Dependency graph built — 2847 nodes, 4219 edges
+[CYBERPOD] Org context shared across 6 domain teams — live
+[VALIDATED] v14.5.1 — OWASP: 11/12 — 7 zero-day candidates
+[FASTAPI] /metrics — structlog + Prometheus — all instrumented
+[A2A] GRC agent invoked by SOC — compliance flag raised
+[IIP] Forensic audit trail — 100% assumption provenance
+[OCL] Incident history: 47 closed, 3 active — context live
+[GENESIS] Semgrep rules: 23 custom — 0 false positives
+[CYBERPOD] Extensibility: new skill added — 511 playbooks
+[REDPROBE] Memory tracks: lessons, stats, fingerprints, scores
+[FASTAPI] /session/export — structured JSON — SIEM-ready
+[GENESIS] libFuzzer harness — 12 memory safety findings
+[A2A] Assurance agent complete — finding: evidence-backed
+[VALIDATED] 0% false positive rate — patched surface — verified
+[CYBERPOD] Cross-team skill discovery — 41 agents searchable
+[OCL] Threat actor updated — new C2 infrastructure noted
+[GENESIS] MinIO evidence store — 1.2GB — 847 artifacts
+[FASTAPI] Rate limit applied — tenacity retry — exponential
+[IIP] End-of-investigation — all assumptions resolved
+[A2A] Chain: Executive → Core → Specialist → Assurance — done
+    </div>
+    <div class="log-col">
+[GENESIS] Redis pub-sub — real-time event fan-out — 12ms
+[CYBERPOD] Hook: cloud alert → auto-invoke infra-agent
+[VALIDATED] Uniqueness: 91.1% — deduplication — signal-only
+[OCL] Threat intel ingested — 3 new IOC clusters
+[A2A] DFIR chain-of-custody — IIP verified — forensic-grade
+[FASTAPI] API integration — internal + external data sources
+[GENESIS] Docker Compose — 11 services — all healthy
+[CYBERPOD] Frontend: teams online — SOC, CTI, GRC, Offensive
+[IIP] Assumption: network_boundary — evidence: confirmed
+[VALIDATED] 1787 raw findings → 32 confirmed — SNR: 56:1
+[OCL] Regulatory snapshot saved — audit period: Q2-2025
+[GENESIS] Azure AI Foundry gateway — model routing — active
+[A2A] Skill invoked cross-team — offensive → SOC — seamless
+[FASTAPI] /health — 200 OK — uptime: 99.97%
+[CYBERPOD] Validator: new playbook — schema check passed
+[OCL] Baseline updated — 3 new behavioral anomalies
+[GENESIS] Finding: SSRF → cloud metadata → credential leak
+[IIP] Evidence chain complete — 7 findings elevated
+[VALIDATED] 100% recall — unpatched surface — nothing missed
+[A2A] Multi-agent session closed — 4 domains coordinated
+    </div>
+    <div class="log-col">
+[CYBERPOD] 12 security domains — all agents nominal
+[GENESIS] Taint path: user_input → sql_query — confirmed
+[VALIDATED] Session: v20.0.0 — 50 novel candidates logged
+[OCL] Cross-session intelligence — technique reused successfully
+[A2A] Agent: CTI — invoked by SOC — threat attribution active
+[FASTAPI] Background task: SBOM-scan — completed — 0 errors
+[IIP] Separation enforced — hypothesis vs evidence — clean
+[GENESIS] AFL++ crash reproduced — minimal harness built
+[CYBERPOD] Org context layer — shared — all 12 domains live
+[VALIDATED] CVSS 9.8 — critical — 0% false positive — escalated
+[OCL] Incident delta: +4 new events — context updated
+[A2A] GRC ← CTI pivot — compliance evidence auto-populated
+[FASTAPI] SSE live — client subscribed — 847 events queued
+[GENESIS] Orchestration: Executive dispatched 7 specialist agents
+[CYBERPOD] Registry: agent added — cloud-container-security
+[IIP] Confidence: 0.97 — finding elevated — evidence complete
+[VALIDATED] OWASP coverage: 100% — all categories — v20
+[OCL] Org fingerprint matured — 3 months context — accurate
+[A2A] SOC → CTI → DFIR → GRC — zero-touch escalation
+[GENESIS] Proof-gate: 1787 → 32 — 98.2% noise eliminated
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <img src="data:image/jpeg;base64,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" alt="Hemanth Dadi" class="hero-photo">
+    <div class="hero-eyebrow">AI Security Platform Engineer</div>
+    <h1 class="hero-name">Hemanth<br><span>Dadi.</span></h1>
+    <p class="hero-title">Building the infrastructure layer for autonomous offensive security.</p>
+    <p class="hero-description">
+      Six years at the intersection of backend platform engineering and offensive security AI —
+      designing orchestration systems, agent harnesses, and persistent memory architectures
+      that let autonomous security workflows function reliably under adversarial conditions,
+      not just in controlled environments.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-value">0<span>%</span></div>
+        <div class="stat-label">False Positive Rate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">100<span>%</span></div>
+        <div class="stat-label">Recall on Unpatched</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">510<span>+</span></div>
+        <div class="stat-label">Security Playbooks</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">5k<span>+</span></div>
+        <div class="stat-label">Daily Users Served</div>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+      <a href="https://github.com/dadihemanth" target="_blank" class="btn btn-secondary">GitHub →</a>
+      <a href="https://linkedin.com/in/hemanthdadi" target="_blank" class="btn btn-secondary">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Work</div>
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-grid">
+
+      <!-- CyberPod -->
+      <div class="project-card">
+        <div class="project-tag">Platform</div>
+        <div class="project-name">CyberPod Harness</div>
+        <div class="project-subtitle">Multi-Team AI Security Platform</div>
+        <p class="project-desc">
+          A central platform through which domain security teams — SOC, CTI, DFIR, GRC,
+          offensive, cloud security — self-service create and deploy domain-specific agents,
+          skills, and event-driven hooks. Cross-team orchestration layer enables teams to
+          invoke each other's agents and compose investigation flows without manual handoffs.
+          Underpinned by an Org Context Layer (OCL) for persistent organizational intelligence
+          and an Investigation Integrity Protocol (IIP) for forensically defensible outputs.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">11-Layer Architecture</span>
+          <span class="stack-tag">41+ Agents</span>
+          <span class="stack-tag">510+ Playbooks</span>
+          <span class="stack-tag">12 Domains</span>
+          <span class="stack-tag">OCL</span>
+          <span class="stack-tag">IIP</span>
+          <span class="stack-tag">A2A</span>
+        </div>
+      </div>
+
+      <!-- GENESIS -->
+      <div class="project-card">
+        <div class="project-tag">Research Platform</div>
+        <div class="project-name">GENESIS</div>
+        <div class="project-subtitle">Autonomous AI Security Research Platform & Harness</div>
+        <p class="project-desc">
+          A 4-layer agent architecture (Executive → Core Domain → Specialist → Assurance)
+          using Semantic Kernel for multi-agent and A2A orchestration. 60+ tool integrations
+          across DAST, SAST, SCA, and fuzzing. FastAPI backend with ARQ async task queue,
+          PostgreSQL + pgvector memory fabric, and Azure AI Foundry model gateway.
+          Proof-gated validation pipeline eliminates scanner noise at source.
+        </p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-value green">0%</div>
+            <div class="metric-label">False Positive</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value green">100%</div>
+            <div class="metric-label">Recall</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value amber">16/16</div>
+            <div class="metric-label">OWASP Coverage</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value blue">50</div>
+            <div class="metric-label">Novel Findings</div>
+          </div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Semantic Kernel</span>
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">pgvector</span>
+          <span class="stack-tag">ARQ</span>
+          <span class="stack-tag">CodeQL</span>
+          <span class="stack-tag">AFL++</span>
+          <span class="stack-tag">Docker Compose</span>
+          <span class="stack-tag">Azure AI Foundry</span>
+        </div>
+        <a href="https://github.com/dadihemanth/GENESIS" target="_blank" class="project-link">
+          GitHub Repository →
+        </a>
+      </div>
+
+      <!-- REDPROBE -->
+      <div class="project-card">
+        <div class="project-tag">Offensive AI</div>
+        <div class="project-name">REDPROBE</div>
+        <div class="project-subtitle">Agent-Based Adversarial Testing Platform</div>
+        <p class="project-desc">
+          End-to-end agent platform for offensive security workflows. Orchestration layer
+          coordinates multi-step attack execution across 27 techniques and 4-layer
+          RAG/cloud filter surfaces, with multi-turn attack orchestration that systematically
+          surfaces safety failures, policy bypasses, and injection vulnerabilities at scale.
+          Result-adaptive execution auto-tunes across 4 session memory tracks.
+        </p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-value green">−35%</div>
+            <div class="metric-label">Session Time</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value amber">+40%</div>
+            <div class="metric-label">Attack Success</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value blue">27</div>
+            <div class="metric-label">Techniques</div>
+          </div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Multi-agent</span>
+          <span class="stack-tag">RAG</span>
+          <span class="stack-tag">Adaptive Execution</span>
+          <span class="stack-tag">4-layer Memory</span>
+        </div>
+        <a href="https://github.com/dadihemanth/Redprobe" target="_blank" class="project-link">
+          GitHub Repository →
+        </a>
+      </div>
+
+      <!-- RAID -->
+      <div class="project-card">
+        <div class="project-tag">Production Pipeline</div>
+        <div class="project-name">RAID</div>
+        <div class="project-subtitle">AI-Directed Short-Form Video Production Engine</div>
+        <p class="project-desc">
+          A 9-stage agentic pipeline that takes a client brief and produces a finished
+          vertical reel. Research and brainstorm agents debate and score creative angles,
+          an AI Director writes the full scene plan, a deterministic Visual Strategy layer
+          enforces cost-aware A-roll/B-roll structure, Creative QA validates 30+ checks
+          before any generation starts, then HeyGen renders avatar clips, Runway generates
+          AI B-roll fallbacks, and Remotion assembles the final MP4.
+        </p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-value amber">$5</div>
+            <div class="metric-label">Max Per Reel</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value blue">9</div>
+            <div class="metric-label">Pipeline Stages</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value green">30+</div>
+            <div class="metric-label">QA Checks</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value amber">8+</div>
+            <div class="metric-label">APIs Integrated</div>
+          </div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">Azure OpenAI</span>
+          <span class="stack-tag">Anthropic</span>
+          <span class="stack-tag">HeyGen</span>
+          <span class="stack-tag">Runway</span>
+          <span class="stack-tag">Remotion</span>
+          <span class="stack-tag">SearXNG</span>
+          <span class="stack-tag">Crawl4AI</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">SQLite</span>
+        </div>
+        <a href="https://github.com/dadihemanth/RAID" target="_blank" class="project-link">
+          GitHub Repository →
+        </a>
+      </div>
+
+      <!-- SynthAI -->
+      <div class="project-card">
+        <div class="project-tag">AI Tooling</div>
+        <div class="project-name">SynthAI</div>
+        <div class="project-subtitle">Multi-Model AI Research & Comparison Assistant</div>
+        <p class="project-desc">
+          A Streamlit assistant for running, comparing, and collaborating across multiple
+          Azure-hosted LLMs from a single interface. Single mode queries one model;
+          Compare mode runs the same prompt across all selected models side-by-side;
+          Brainstorm mode runs a structured turn-based discussion where models build on
+          each other's responses. Includes DuckDuckGo web search augmentation and
+          structured reasoning/output formatting.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Streamlit</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Azure Anthropic</span>
+          <span class="stack-tag">Azure OpenAI</span>
+          <span class="stack-tag">GPT-5.5 / Claude</span>
+          <span class="stack-tag">DuckDuckGo Search</span>
+          <span class="stack-tag">Multi-model</span>
+        </div>
+        <a href="https://github.com/dadihemanth/SynthAI" target="_blank" class="project-link">
+          GitHub Repository →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="experience-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Jul 2025 – Present</div>
+          <div class="exp-company">Deloitte</div>
+          <div class="exp-location">Hyderabad, India</div>
+        </div>
+        <div>
+          <div class="exp-role">Security Specialist Engineer II<br>Agentic Systems & Offensive Security Automation</div>
+          <ul class="exp-bullets">
+            <li>Designing and deploying modular, extensible agent-based AI workflows for LLM, RAG, and MCP-based applications across enterprise security teams.</li>
+            <li>Hardening AI infrastructure across Kubernetes and Docker Compose environments — MCP/OAuth attack surface hardening, MLSecOps pipeline controls, MAESTRO-based threat modeling.</li>
+            <li>Securing agent deployments via Microsoft Entra ID (PIM, conditional access), Azure Key Vault, and AI Gateway/Foundry guardrails for Entra Agent ID.</li>
+            <li>Partnering with security and platform teams across multiple Deloitte geographies to deploy AI firewalls and drive internal adoption of GENESIS as a security-testing harness.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Apr 2023 – Jul 2025</div>
+          <div class="exp-company">Deloitte</div>
+          <div class="exp-location">Hyderabad, India</div>
+        </div>
+        <div>
+          <div class="exp-role">Senior Analyst — IDPS<br>AI Network Threat Analysis</div>
+          <ul class="exp-bullets">
+            <li>Shipped and scaled a production ML behavioral analytics platform serving 5,000+ daily users across 15+ enterprise clients.</li>
+            <li>Maintained 92% detection accuracy through continuous validation against production traffic across 8 threat categories.</li>
+            <li>Built adversarial threat prevention lifecycle encompassing threat modeling, red teaming, and signal correlation — increased model resistance by 25% and enabled 40% faster detection of stealthy, low-and-slow threats.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Apr 2022 – Apr 2023</div>
+          <div class="exp-company">Concentrix</div>
+          <div class="exp-location">Hyderabad, India</div>
+        </div>
+        <div>
+          <div class="exp-role">Assistant Manager — Global Analytical Insights</div>
+          <ul class="exp-bullets">
+            <li>Deployed NLP models (LSTM, BERT) processing 2M+ call transcripts monthly at 88% classification accuracy across 8+ violation categories.</li>
+            <li>Built Power BI/DAX dashboards driving 15% reduction in undetected fraud and 20% faster root-cause analysis.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Agentic Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Semantic Kernel</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">MCP Servers</span>
+          <span class="skill-tag">A2A Orchestration</span>
+          <span class="skill-tag">Multi-agent</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">Tool Interfaces</span>
+          <span class="skill-tag">State Management</span>
+          <span class="skill-tag">LLM Evaluation</span>
+          <span class="skill-tag">Guardrails</span>
+          <span class="skill-tag">Fine-tuning</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Backend & Platform</div>
+        <div class="skill-tags">
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">ARQ</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">pgvector</span>
+          <span class="skill-tag">Redis</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">RESTful APIs</span>
+          <span class="skill-tag">Async/Event-driven</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Cloud & DevOps</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure AI Foundry</span>
+          <span class="skill-tag">Azure Key Vault</span>
+          <span class="skill-tag">AWS Bedrock</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">GitHub Actions</span>
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">Prometheus</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Security & Analysis</div>
+        <div class="skill-tags">
+          <span class="skill-tag">CodeQL</span>
+          <span class="skill-tag">Semgrep</span>
+          <span class="skill-tag">AFL++</span>
+          <span class="skill-tag">libFuzzer</span>
+          <span class="skill-tag">Nuclei</span>
+          <span class="skill-tag">DAST / SAST</span>
+          <span class="skill-tag">SBOM</span>
+          <span class="skill-tag">Entra ID / RBAC</span>
+          <span class="skill-tag">OAuth2 / OIDC</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Identity & Cloud Security</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Entra ID</span>
+          <span class="skill-tag">PIM</span>
+          <span class="skill-tag">Conditional Access</span>
+          <span class="skill-tag">Azure Key Vault</span>
+          <span class="skill-tag">API Management</span>
+          <span class="skill-tag">Defender for Cloud</span>
+          <span class="skill-tag">MLSecOps</span>
+          <span class="skill-tag">MAESTRO</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">ML & Data</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">BERT / LSTM</span>
+          <span class="skill-tag">XGBoost</span>
+          <span class="skill-tag">Pandas / NumPy</span>
+          <span class="skill-tag">SQL / ETL</span>
+          <span class="skill-tag">Splunk</span>
+          <span class="skill-tag">Power BI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div style="margin-top: 48px;">
+      <div class="section-label" style="margin-bottom: 24px;">Certifications</div>
+      <div class="certs-grid">
+
+        <!-- In Progress -->
+        <div class="cert-card">
+          <div class="cert-name">SANS SEC545</div>
+          <div class="cert-issuer">GenAI & LLM Application Security · SANS Institute</div>
+          <span class="cert-badge progress">In Progress</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">SC-500</div>
+          <div class="cert-issuer">Cloud & AI Security Engineer Associate · Microsoft</div>
+          <span class="cert-badge progress">In Progress</span>
+        </div>
+
+        <!-- AI Security -->
+        <div class="cert-card">
+          <div class="cert-name">CLLMSP</div>
+          <div class="cert-issuer">Certified LLM Security Professional</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">CAISP</div>
+          <div class="cert-issuer">Certified AI Security Professional</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Securiti</div>
+          <div class="cert-issuer">AI Security & Governance · Securiti</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+
+        <!-- AI & Engineering -->
+        <div class="cert-card">
+          <div class="cert-name">Agentic AI Practicum</div>
+          <div class="cert-issuer">Agentic AI Practicum · Deloitte</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Advanced AI Program</div>
+          <div class="cert-issuer">Advanced AI · Unext</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+
+        <!-- Cloud & Data -->
+        <div class="cert-card">
+          <div class="cert-name">DP-203</div>
+          <div class="cert-issuer">Azure Data Engineer Associate · Microsoft</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+
+        <!-- Security -->
+        <div class="cert-card">
+          <div class="cert-name">CompTIA Security+</div>
+          <div class="cert-issuer">SY0-701 · CompTIA</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">ISC² CC</div>
+          <div class="cert-issuer">Certified in Cybersecurity · ISC²</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+
+        <!-- Other -->
+        <div class="cert-card">
+          <div class="cert-name">ESG & Sustainability</div>
+          <div class="cert-issuer">Principles of ESG for Business · Arizona State University</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Google Analytics</div>
+          <div class="cert-issuer">Data Analytics Professional · Google</div>
+          <span class="cert-badge active">Certified</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-label" style="justify-content: center; margin-bottom: 16px;">
+      <span>Get in touch</span>
+    </div>
+    <h2 class="contact-title">Building something that<br>needs this kind of infrastructure?</h2>
+    <p class="contact-sub">
+      Open to senior / staff engineering roles at the intersection of agentic AI and offensive security.
+      Currently based in Hyderabad.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:hemanthraj5686@gmail.com" class="btn btn-primary">hemanthraj5686@gmail.com</a>
+      <a href="https://linkedin.com/in/hemanthdadi" target="_blank" class="btn btn-secondary">LinkedIn →</a>
+      <a href="https://github.com/dadihemanth" target="_blank" class="btn btn-secondary">GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-mono">© 2026 Hemanth Dadi</span>
+  <span class="footer-mono">dadihemanth.github.io</span>
+</footer>
+
+</body>
+</html>
